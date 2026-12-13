@@ -169,7 +169,7 @@ const TOOLS = [
 
 const TIMELINE = [
   {
-    role: "Flutter Developer", co: "Link Development Co.", date: "Mar 2026 – Present", now: true,
+    role: "Flutter Developer", co: "Link Development Co. · Part-time", date: "Mar 2026 - Present", now: true,
     points: [
       "Developed and maintained live production apps for the Saudi market — marketplaces.",
       "Built listings, bidding, chat, favourites, wallet and payment features.",
@@ -181,7 +181,7 @@ const TIMELINE = [
     ]
   },
   {
-    role: "Flutter Developer", co: "Code Craft (Software House)", date: "Jan 2023 – Mar 2026",
+    role: "Flutter Developer", co: "Code Craft (Software House) · Full-time", date: "Jan 2023 - Present", now: true,
     points: [
       "Developed, maintained and supported live production mobile applications.",
       "Built scalable, maintainable features using Flutter and Clean Architecture.",
