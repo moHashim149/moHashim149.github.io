@@ -97,11 +97,6 @@ const NDA = [
     tags: ["Tabby (BNPL)", "Payments", "Booking flow"]
   },
   {
-    name: "Electronics auction app", kind: "Auctions & shipping",
-    desc: "Deposit-based entry, live bidding with a 15-second anti-sniping extension, and a payment deadline for the winner. Post-auction checkout covers item price, live courier shipping quotes via API, and tax, with status updates through delivery.",
-    tags: ["Pusher", "Courier API", "Wallet"]
-  },
-  {
     name: "Productive families & events marketplace", kind: "Multi-vendor",
     desc: "One cart across multiple families that splits into per-family orders with a single payment and distance-based delivery. Service requests go to nearby providers, who send quotes; the customer compares portfolios and ratings, accepts a quote, and pays before contact details unlock.",
     tags: ["Split orders", "Quotes", "Geofencing"]
@@ -116,7 +111,7 @@ const NDA = [
 const SKILLS = [
   {
     title: "Architecture & state",
-    what: "Clean Architecture with BLoC/Cubit and GetX, dependency injection through get_it and injectable, routing with GoRouter and AutoRoute.",
+    what: "Design patterns with Clean Architecture, BLoC/Cubit and GetX; dependency injection (get_it, injectable); routing with GoRouter and AutoRoute.",
     used: "SahlaShop, andk-zood, saudi-auction"
   },
   {
@@ -126,7 +121,7 @@ const SKILLS = [
   },
   {
     title: "Offline-first storage",
-    what: "Local storage with Hive, Drift and SQLite, synced with remote data so the app stays usable without a connection and reconciles when it is back. Plus debounced and hybrid search.",
+    what: "Local data storage with Hive, Drift and SQLite, synced with remote data so the app stays usable without a connection and reconciles when it is back. Plus debounced and hybrid search.",
     used: "SahlaShop, SahlaShop Picker"
   },
   {
@@ -156,18 +151,23 @@ const SKILLS = [
   },
   {
     title: "Localization & UI",
-    what: "Fully localized EN/AR interfaces with RTL support, adaptive themes, ScreenUtil, Shimmer loading and responsive layouts.",
+    what: "Responsive, fully localized user interfaces (EN/AR) with RTL support, adaptive themes, ScreenUtil and Shimmer loading, on Android and iOS.",
     used: "Every production app"
+  },
+  {
+    title: "Dart, testing & security",
+    what: "Object-oriented Dart, asynchronous programming with Futures and Streams, unit and integration testing, and application security and data protection practices.",
+    used: "Across production apps"
   }
 ];
 
 const TOOLS = [
-  ["Mobile", ["Flutter", "Dart", "Android", "iOS"]],
+  ["Mobile", ["Flutter", "Dart", "Android", "iOS", "OOP", "Async (Futures / Streams)"]],
   ["Architecture & state", ["Clean Architecture", "BLoC / Cubit", "GetX", "get_it", "injectable", "GoRouter", "AutoRoute"]],
   ["Data", ["Dio", "Freezed", "JsonSerializable", "Drift", "Hive", "SQLite", "Result / Either"]],
   ["Real-time & services", ["Socket.IO", "Pusher Channels", "Live tracking", "Agora RTC/RTM", "Firebase", "Google Maps"]],
   ["Payments", ["Moyasar", "Tabby", "Apple Pay", "Mada", "Visa / Mastercard"]],
-  ["Workflow", ["Git & GitHub", "CI/CD", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
+  ["Workflow", ["Git & GitHub", "Version control", "CI/CD", "Unit & integration testing", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
 ];
 
 const TIMELINE = [
