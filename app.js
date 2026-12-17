@@ -116,7 +116,7 @@ const SKILLS = [
   },
   {
     title: "Networking & data",
-    what: "Dio with interceptors and caching, generic HTTP wrappers, Freezed and JsonSerializable models, explicit error mapping and retry strategies.",
+    what: "RESTful APIs and JSON through Dio with interceptors and caching, generic HTTP wrappers, Freezed and JsonSerializable models, explicit error mapping and retry strategies.",
     used: "Every production app"
   },
   {
@@ -145,9 +145,14 @@ const SKILLS = [
     used: "WeDeliver Driver, Hayco Driver"
   },
   {
-    title: "Firebase & delivery",
-    what: "Auth, Cloud Messaging, Analytics and Crashlytics; flavors for dev, staging and production; CI/CD pipelines; managing releases on both stores.",
+    title: "Firebase & releases",
+    what: "Auth, Cloud Messaging, Analytics and Crashlytics; flavors for dev, staging and production; managing releases on both stores.",
     used: "Otantik, all production apps"
+  },
+  {
+    title: "CI/CD",
+    what: "CI/CD pipelines with GitHub Actions for build and release automation, alongside Git-based workflows with branching, pull requests and code reviews.",
+    used: "Production apps"
   },
   {
     title: "Localization & UI",
@@ -155,8 +160,13 @@ const SKILLS = [
     used: "Every production app"
   },
   {
-    title: "Dart, testing & security",
-    what: "Object-oriented Dart, asynchronous programming with Futures and Streams, unit and integration testing, and application security and data protection practices.",
+    title: "Dart & security",
+    what: "Object-oriented Dart, asynchronous programming with Futures and Streams, and application security and data protection practices.",
+    used: "Across production apps"
+  },
+  {
+    title: "Unit testing",
+    what: "Unit and integration testing of Dart business logic and features to keep releases reliable and regressions out of production apps.",
     used: "Across production apps"
   }
 ];
@@ -164,10 +174,10 @@ const SKILLS = [
 const TOOLS = [
   ["Mobile", ["Flutter", "Dart", "Android", "iOS", "OOP", "Async (Futures / Streams)"]],
   ["Architecture & state", ["Clean Architecture", "BLoC / Cubit", "GetX", "get_it", "injectable", "GoRouter", "AutoRoute"]],
-  ["Data", ["Dio", "Freezed", "JsonSerializable", "Drift", "Hive", "SQLite", "Result / Either"]],
+  ["Data", ["Dio", "RESTful APIs", "Freezed", "JsonSerializable", "Drift", "Hive", "SQLite", "Result / Either"]],
   ["Real-time & services", ["Socket.IO", "Pusher Channels", "Live tracking", "Agora RTC/RTM", "Firebase", "Google Maps"]],
   ["Payments", ["Moyasar", "Tabby", "Apple Pay", "Mada", "Visa / Mastercard"]],
-  ["Workflow", ["Git & GitHub", "Version control", "CI/CD", "Unit & integration testing", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
+  ["Workflow", ["Git & GitHub", "GitHub Actions", "CI/CD", "Unit testing", "Integration testing", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
 ];
 
 const TIMELINE = [
