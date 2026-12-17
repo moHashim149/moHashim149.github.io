@@ -1,6 +1,6 @@
 # Mohamed Hashim — Portfolio
 
-Personal portfolio site. Flutter developer, 3+ years, 8 production apps on the App Store and Google Play.
+Personal portfolio site. Flutter developer, 3+ years, 9 production apps on the App Store and Google Play.
 
 Static site — plain HTML, CSS and JavaScript. No build step, no dependencies.
 

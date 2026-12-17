@@ -19,7 +19,7 @@ def fetch(pkg):
     html = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
     icon = re.search(r'property="og:image" content="(https://play-lh\.googleusercontent\.com/[^"=]+)', html)
     shots = []
-    for tag in re.findall(r'<img[^>]*alt="Screenshot image"[^>]*>', html):
+    for tag in re.findall(r'<img[^>]*alt="Screenshot[^"]*"[^>]*>', html):
         m = re.search(r'src="(https://play-lh\.googleusercontent\.com/[^"=]+)', tag)
         if m and m.group(1) not in shots:
             shots.append(m.group(1))

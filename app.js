@@ -74,6 +74,14 @@ const PROJECTS = [
     tags: ["Flutter", "Real-time bidding", "Deposits", "Payments", "Shipping"],
     android: "https://play.google.com/store/apps/details?id=com.linkdevelopment.bidzone",
     ios: "https://apps.apple.com/us/app/bidzone-auctions/id6798772923"
+  },
+  {
+    short: "HD", name: "Hayco Driver", kind: "Ride-hailing & mobility",
+    grad: "linear-gradient(135deg,#22c1c3,#0f7f9c)",
+    desc: "Driver-side app for a ride-hailing platform. Drivers receive trip requests dispatched within a set radius, navigate to pickup and drop-off, and share their live location on the map with real-time trip updates.",
+    tags: ["Google Maps", "Geolocation", "Live tracking", "Socket.IO", "Go realtime service"],
+    android: "https://play.google.com/store/apps/details?id=com.linkdevelopment.haycodriver",
+    ios: "https://apps.apple.com/us/app/%D8%AD%D9%8A%D8%A7%D9%83%D9%88-%D9%83%D8%A7%D8%A8%D8%AA%D9%86/id6822236987"
   }
 ];
 
@@ -97,11 +105,6 @@ const NDA = [
     name: "Productive families & events marketplace", kind: "Multi-vendor",
     desc: "One cart across multiple families that splits into per-family orders with a single payment and distance-based delivery. Service requests go to nearby providers, who send quotes; the customer compares portfolios and ratings, accepts a quote, and pays before contact details unlock.",
     tags: ["Split orders", "Quotes", "Geofencing"]
-  },
-  {
-    name: "Ride-hailing app", kind: "Mobility",
-    desc: "Map-based pickup and drop-off with fares from opening fee, per-km and per-minute rates. Trips dispatch to the nearest matching drivers within a set radius, with live driver tracking on the map, no-show fees, wallet cashback and ratings.",
-    tags: ["Socket.IO", "Go realtime service", "Live tracking"]
   },
   {
     name: "Gold & jewellery e-commerce app", kind: "E-commerce",
@@ -129,7 +132,7 @@ const SKILLS = [
   {
     title: "Real-time features",
     what: "Live bidding, anti-sniping timers, order status streams and chat over Socket.IO and Pusher Channels, with Agora RTC/RTM for voice and messaging.",
-    used: "SahlaShop, WeDeliver Driver, WeDeliver Store, saudi-auction, andk-zood, ride-hailing"
+    used: "SahlaShop, WeDeliver Driver, WeDeliver Store, saudi-auction, andk-zood, Hayco Driver"
   },
   {
     title: "Payments",
@@ -139,16 +142,16 @@ const SKILLS = [
   {
     title: "Driving & delivery apps",
     what: "Driver-side and ride/delivery apps with real-time updates and live tracking: dispatch, navigation, location streaming, order status and task flow between driver, store and customer.",
-    used: "WeDeliver Driver, WeDeliver Store, ride-hailing"
+    used: "WeDeliver Driver, WeDeliver Store, Hayco Driver"
   },
   {
     title: "Maps & location",
     what: "Google Maps, geolocation, distance-based delivery pricing, radius dispatch to nearby drivers or providers, and live tracking on the map.",
-    used: "WeDeliver Driver, ride-hailing"
+    used: "WeDeliver Driver, Hayco Driver"
   },
   {
     title: "Firebase & delivery",
-    what: "Auth, Cloud Messaging, Analytics and Crashlytics; flavors for dev, staging and production; managing releases on both stores.",
+    what: "Auth, Cloud Messaging, Analytics and Crashlytics; flavors for dev, staging and production; CI/CD pipelines; managing releases on both stores.",
     used: "Otantik, all production apps"
   },
   {
@@ -164,7 +167,7 @@ const TOOLS = [
   ["Data", ["Dio", "Freezed", "JsonSerializable", "Drift", "Hive", "SQLite", "Result / Either"]],
   ["Real-time & services", ["Socket.IO", "Pusher Channels", "Live tracking", "Agora RTC/RTM", "Firebase", "Google Maps"]],
   ["Payments", ["Moyasar", "Tabby", "Apple Pay", "Mada", "Visa / Mastercard"]],
-  ["Workflow", ["Git & GitHub", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
+  ["Workflow", ["Git & GitHub", "CI/CD", "Postman", "ApiDog", "Figma", "AI agents (Claude, Cursor)"]]
 ];
 
 const TIMELINE = [
