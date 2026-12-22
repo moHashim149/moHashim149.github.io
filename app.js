@@ -490,6 +490,10 @@ addEventListener("scroll", () => {
   links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
 }, { passive: true });
 
+/* tag the visit with its ?ref= code so Clarity can filter by source */
+const ref = new URLSearchParams(location.search).get("ref");
+if (ref && window.clarity) clarity("set", "ref", ref);
+
 /* name the clicks that matter in Clarity */
 document.addEventListener("click", e => {
   const a = e.target.closest("a[href]");
