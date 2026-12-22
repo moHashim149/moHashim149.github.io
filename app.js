@@ -228,6 +228,7 @@ const APPROACH = [
 
 /* --------------------------- render --------------------------- */
 const $ = (s, r = document) => r.querySelector(s);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = s => String(s).replace(/&(?!\w+;)/g, "&amp;").replace(/</g, "&lt;");
 
 const PLAY_ICON = '<svg viewBox="0 0 24 24"><path d="M3.6 2.2 13 11.6l-9.4 9.4a1.6 1.6 0 0 1-.6-1.3V3.5c0-.5.2-1 .6-1.3Zm11 8L5.9 1.6l10.5 6-1.8 2.6Zm1.8 4.2L5.9 20.4l8.7-8.7 1.8 2.7Zm1.6-5.2 2.6 1.5c1 .6 1 2 0 2.6l-2.6 1.5L15.9 12l2.1-2.8Z"/></svg>';
@@ -242,8 +243,8 @@ function storeLinks(p, cls = "store") {
 
 /* phone: app grid */
 $("#appGrid").innerHTML = PROJECTS.map((p, i) => `
-  <button class="app" data-i="${i}" aria-label="Open ${esc(p.name)}">
-    <span class="app-icon" style="background:${p.grad}">${esc(p.short)}</span>
+  <button class="app" style="--i:${i}" data-i="${i}" aria-label="Open ${esc(p.name)}">
+    <span class="app-icon loading" style="background:${p.grad}">${esc(p.short)}</span>
     <span class="app-name">${esc(p.name)}</span>
   </button>`).join("");
 
@@ -259,7 +260,9 @@ const pkgId = p => ((p.android || "").match(/[?&]id=([\w.]+)/) || [])[1];
 const assetsFor = p => {
   const a = STORE[iosId(p)] || {};
   const g = appleDone ? (PLAY[pkgId(p)] || {}) : {};
-  return { icon: a.icon || g.icon, shots: (a.shots && a.shots.length) ? a.shots : (g.shots || []) };
+  // App Store icons come at 512px but are drawn at 62px at most
+  const icon = (a.icon || g.icon || "").replace(/\/(512x512|100x100)bb\./, "/128x128bb.");
+  return { icon, shots: (a.shots && a.shots.length) ? a.shots : (g.shots || []) };
 };
 
 function applyStoreIcons() {
@@ -274,9 +277,11 @@ function applyStoreIcons() {
     img.onload = () => {
       if (tile.querySelector("img")) return;
       tile.appendChild(img);
+      tile.classList.remove("loading");
       tile.classList.add("has-img");            // hide the initials + gradient behind the icon
       requestAnimationFrame(() => img.classList.add("on"));   // fade in, no pop
     };
+    img.onerror = () => tile.classList.remove("loading");   // back to the initials
     img.src = st.icon;
   });
 }
@@ -326,6 +331,10 @@ async function loadStoreAssets() {
   appleDone = true;
   await loadPlayFallback();
   applyStoreIcons();
+  // no icon from either store: stop shimmering and show the initials
+  document.querySelectorAll("#appGrid .app, #projectCards .card").forEach(el => {
+    if (!assetsFor(PROJECTS[+el.dataset.i]).icon) el.querySelector(".loading")?.classList.remove("loading");
+  });
 }
 loadStoreAssets();
 
@@ -333,6 +342,11 @@ loadStoreAssets();
 const screenHome = $("#screenHome"), screenDetail = $("#screenDetail"), detailBody = $("#detailBody");
 
 function openApp(i) {
+  $("#appGrid").classList.remove("hint");            // they found it
+  const icon = document.querySelector(`#appGrid .app[data-i="${i}"] .app-icon`);
+  const a = icon.getBoundingClientRect(), b = screenDetail.parentNode.getBoundingClientRect();
+  // grow out of this icon, and shrink back into it on "Back"
+  for (const el of [screenDetail, screenHome]) el.style.transformOrigin = `${a.left + a.width / 2 - b.left}px ${a.top + a.height / 2 - b.top}px`;
   const p = PROJECTS[i];
   const st = assetsFor(p);
   const shots = (st.shots || []).slice(0, 6);
@@ -340,7 +354,7 @@ function openApp(i) {
     <div class="d-icon${st.icon ? " has-img" : ""}" style="background:${p.grad}">${esc(p.short)}${st.icon ? `<img class="on" src="${st.icon}" alt="" onerror="this.parentNode.classList.remove('has-img');this.remove()">` : ""}</div>
     <p class="d-name">${esc(p.name)}</p>
     <p class="d-kind">${esc(p.kind)}</p>
-    ${shots.length ? `<div class="d-shots">${shots.map(u => `<img src="${u}" alt="${esc(p.name)} screenshot" loading="lazy" onerror="this.remove()">`).join("")}</div>` : ""}
+    ${shots.length ? `<div class="d-shots">${shots.map(u => `<img src="${u}" alt="${esc(p.name)} screenshot" tabindex="0" loading="lazy" onerror="this.remove()">`).join("")}</div>` : ""}
     <p class="d-desc">${esc(p.desc)}</p>
     <div class="d-tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
     <div class="d-links">${storeLinks(p, "")}</div>`;
@@ -353,15 +367,55 @@ function closeApp() {
 }
 $("#appGrid").addEventListener("click", e => {
   const b = e.target.closest(".app");
-  if (b) openApp(+b.dataset.i);
+  if (!b) return;
+  openApp(+b.dataset.i);
+  lastApp = b;
+  if (e.detail === 0) $("#backBtn").focus({ preventScroll: true });     // opened with the keyboard
 });
-$("#backBtn").addEventListener("click", closeApp);
+let lastApp;
+$("#backBtn").addEventListener("click", e => {
+  closeApp();
+  if (e.detail === 0) lastApp?.focus({ preventScroll: true });
+});
+
+$("#appGrid").classList.add("hint");
+
+/* screenshot viewer */
+const viewer = $("#viewer"), viewerImg = $("#viewerImg");
+let gallery = [], at = 0;
+function showShot(i) {
+  at = (i + gallery.length) % gallery.length;
+  viewerImg.src = gallery[at].src;
+  viewerImg.alt = gallery[at].alt;
+}
+function openViewer(img) {
+  gallery = [...detailBody.querySelectorAll(".d-shots img")];
+  showShot(gallery.indexOf(img));
+  viewer.showModal();
+}
+detailBody.addEventListener("click", e => { if (e.target.matches(".d-shots img")) openViewer(e.target); });
+detailBody.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".d-shots img")) openViewer(e.target); });
+viewer.addEventListener("click", e => {
+  const act = e.target.dataset.act;
+  if (act === "prev") showShot(at - 1);
+  else if (act === "next" || e.target === viewerImg) showShot(at + 1);
+  else viewer.close();                                      // close button or the dark backdrop
+});
+viewer.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") showShot(at - 1);
+  if (e.key === "ArrowRight") showShot(at + 1);
+});
+
+/* real time in the phone's status bar */
+const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/, ""); };
+tick();
+setInterval(tick, 15000);
 
 /* project cards */
 $("#projectCards").innerHTML = PROJECTS.map((p, i) => `
   <article class="card reveal" data-i="${i}">
     <div class="card-top">
-      <div class="card-icon" style="background:${p.grad}">${esc(p.short)}</div>
+      <div class="card-icon loading" style="background:${p.grad}">${esc(p.short)}</div>
       <div>
         <h3 class="card-title">${esc(p.name)}</h3>
         <p class="card-kind">${esc(p.kind)}</p>
@@ -428,6 +482,8 @@ const sections = links.map(a => document.querySelector(a.getAttribute("href"))).
 
 addEventListener("scroll", () => {
   nav.classList.toggle("scrolled", scrollY > 10);
+  const max = document.documentElement.scrollHeight - innerHeight;
+  nav.style.setProperty("--progress", max > 0 ? Math.min(scrollY / max, 1) : 0);
   const y = scrollY + 120;
   let current = null;
   sections.forEach(s => { if (s.offsetTop <= y) current = s.id; });
@@ -437,18 +493,29 @@ addEventListener("scroll", () => {
 /* theme toggle */
 $("#themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
+  const apply = () => { document.documentElement.dataset.theme = next; };
+  if (document.startViewTransition && !calm) {
+    const r = $("#themeBtn").getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const size = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${size}px at ${x}px ${y}px)`] },
+      { duration: 550, easing: "ease-in-out", pseudoElement: "::view-transition-new(root)" }));
+  } else apply();
   try { localStorage.setItem("theme", next); } catch {}
 });
 
 /* mobile menu */
 const toggle = $("#navToggle");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+function setMenu(open) {
+  nav.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", String(open));
-});
-document.querySelectorAll(".nav-links a").forEach(a =>
-  a.addEventListener("click", () => nav.classList.remove("open")));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+toggle.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+// close on a menu link, a tap outside, or Escape
+document.addEventListener("click", e => { if (!nav.contains(e.target) || e.target.closest(".nav-links a, .nav-cta a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /* copy email */
 const copyBtn = $("#copyBtn");
@@ -463,12 +530,18 @@ copyBtn.addEventListener("click", async () => {
 });
 
 /* reveal on scroll */
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  });
-}, { threshold: .12, rootMargin: "0px 0px -40px" });
+document.querySelectorAll(".sec-head, .tools > h3, .edu, .contact-row").forEach(el => el.classList.add("reveal"));
 const revealEls = [...document.querySelectorAll(".reveal")];
+function show(el) {
+  if (el.classList.contains("in") || !el.classList.contains("reveal")) return;
+  el.classList.add("in");
+  io.unobserve(el);
+  // once it has arrived, drop the reveal classes so hover effects are not slowed by them
+  setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 900);
+}
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) show(e.target); });
+}, { threshold: .12, rootMargin: "0px 0px -40px" });
 revealEls.forEach((el, i) => {
   el.style.transitionDelay = (i % 3) * 70 + "ms";
   io.observe(el);
@@ -478,10 +551,37 @@ revealEls.forEach((el, i) => {
    is revealed even if the observer callback was missed during the jump */
 function sweepReveal() {
   revealEls.forEach(el => {
-    if (el.classList.contains("in")) return;
     const r = el.getBoundingClientRect();
-    if (r.top < innerHeight && r.bottom > 0) { el.classList.add("in"); io.unobserve(el); }
+    if (r.top < innerHeight && r.bottom > 0) show(el);
   });
 }
 addEventListener("load", () => setTimeout(sweepReveal, 300));
 addEventListener("hashchange", () => setTimeout(sweepReveal, 500));
+
+/* draw the timeline and approach lines once they are on screen */
+[$("#timeline"), $("#approachGrid")].forEach(el => new IntersectionObserver(([e], obs) => {
+  if (e.isIntersecting) { e.target.classList.add("drawn"); obs.disconnect(); }
+}).observe(el));
+
+/* card light follows the mouse */
+document.addEventListener("pointermove", e => {
+  const card = e.target.closest(".card, .skill, .approach");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", e.clientX - r.left + "px");
+  card.style.setProperty("--my", e.clientY - r.top + "px");
+}, { passive: true });
+
+/* hero numbers count up once */
+if (!calm) document.querySelectorAll(".stats strong").forEach(el => {
+  const [, num, rest] = el.textContent.match(/^(\d+)(.*)$/) || [];
+  if (!num) return;
+  let start;
+  const step = t => {
+    start ??= t;
+    const k = Math.min((t - start) / 1100, 1);
+    el.textContent = Math.round(num * (1 - (1 - k) ** 3)) + rest;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+});

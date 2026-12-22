@@ -4,18 +4,67 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<title>Mohamed Hashim — Flutter Developer</title>
-<meta name="description" content="Flutter and mobile application developer with 3+ years of Android and iOS mobile development building production mobile apps for e-commerce, marketplaces, auctions and service platforms. 9 apps live on the App Store and Google Play. Experienced in real-time features, live tracking and offline-first sync.">
-<meta property="og:title" content="Mohamed Hashim — Flutter Developer">
+<title>Mohamed Hashim — Flutter Developer in Egypt | iOS &amp; Android Apps</title>
+<meta name="description" content="Flutter developer in Egypt building iOS and Android mobile apps. 9 apps live. Available remotely for Saudi Arabia, UAE and Middle East roles and freelance.">
+<meta property="og:title" content="Mohamed Hashim — Flutter Developer in Egypt | iOS &amp; Android Apps">
 <meta property="og:description" content="9 production apps live on both stores. Flutter, real-time features, live tracking, offline-first sync and payments.">
+<link rel="canonical" href="https://mohashim149.github.io/">
+<meta name="google-site-verification" content="1ztcZbDPLIJTU-OrL_UEBKoxVvuTWFf4NUlb-iIFtYo">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mohamed Hashim",
+    "url": "https://mohashim149.github.io/",
+    "jobTitle": [
+      "Flutter Developer",
+      "Mobile Application Developer"
+    ],
+    "description": "Flutter developer building iOS and Android apps for e-commerce, marketplaces, auctions and delivery.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mansoura",
+      "addressCountry": "EG"
+    },
+    "knowsAbout": [
+      "Flutter",
+      "Dart",
+      "Mobile app development",
+      "iOS app development",
+      "Android app development",
+      "Cross-platform development",
+      "Software development",
+      "Clean Architecture",
+      "BLoC",
+      "REST APIs",
+      "Firebase"
+    ],
+    "knowsLanguage": [
+      "ar",
+      "en"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/mohamed-hashim-043b80312/",
+      "https://github.com/moHashim149"
+    ]
+  }
+}
+</script>
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mohashim149.github.io/">
+<meta property="og:image" content="https://mohashim149.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://itunes.apple.com">
 <link rel="preconnect" href="https://is1-ssl.mzstatic.com">
 <link rel="preconnect" href="https://play-lh.googleusercontent.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=27">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236c5ce7'/><text y='68' x='50' text-anchor='middle' font-size='52' font-family='sans-serif' font-weight='700' fill='white'>MH</text></svg>">
 </head>
 <body>
@@ -58,7 +107,7 @@
   <div class="wrap hero-in">
     <div class="hero-copy">
       <p class="badge"><span class="dot"></span> Open to Flutter &amp; senior mobile roles</p>
-      <h1>I ship Flutter apps that<br>real customers use daily.</h1>
+      <h1>I ship Flutter apps that<br><span class="grad">real customers</span> use daily.</h1>
       <p class="lead">
         Flutter and mobile application developer with <strong>3+ years</strong> of Android and iOS mobile development, building and maintaining production
         applications for e-commerce, marketplaces, auctions and service platforms.
@@ -90,7 +139,7 @@
       <div class="phone" id="phone">
         <div class="phone-notch"></div>
         <div class="phone-screen">
-          <div class="status-bar"><span>9:41</span></div>
+          <div class="status-bar"><span id="clock">9:41</span></div>
 
           <div class="screen screen-home is-active" id="screenHome">
             <div class="home-head">
@@ -195,7 +244,7 @@
     <header class="sec-head">
       <p class="eyebrow">Contact</p>
       <h2>Have an app that needs shipping?</h2>
-      <p class="sec-lead">Open to remote and on-site roles in Egypt and the GCC, and to client projects.</p>
+      <p class="sec-lead">Hire a Flutter developer for iOS and Android app development. Open to remote and on-site roles in Egypt, Saudi Arabia, the UAE and the wider Middle East, and to freelance client projects.</p>
     </header>
     <div class="contact-row">
       <div class="mailbox">
@@ -216,11 +265,18 @@
 
 <footer class="footer">
   <div class="wrap footer-in">
-    <p>© <span id="year"></span> Mohamed Hashim · Mansoura, Egypt</p>
+    <p>© <span id="year"></span> Mohamed Hashim · Mansoura, Egypt · <span lang="ar" dir="rtl">مطور تطبيقات فلاتر وموبايل</span></p>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
-<script src="app.js?v=25"></script>
+<dialog class="viewer" id="viewer" aria-label="Screenshot viewer">
+  <button type="button" class="v-btn v-close" data-act="close" aria-label="Close">×</button>
+  <button type="button" class="v-btn v-prev" data-act="prev" aria-label="Previous screenshot">‹</button>
+  <img id="viewerImg" alt="">
+  <button type="button" class="v-btn v-next" data-act="next" aria-label="Next screenshot">›</button>
+</dialog>
+
+<script src="app.js?v=36"></script>
 </body>
 </html>
