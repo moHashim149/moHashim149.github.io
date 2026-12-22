@@ -490,6 +490,14 @@ addEventListener("scroll", () => {
   links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
 }, { passive: true });
 
+/* name the clicks that matter in Clarity */
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || !window.clarity) return;
+  if (a.href.endsWith(".pdf")) clarity("event", "cv_download");
+  else if (a.href.includes("wa.me")) clarity("event", "whatsapp");
+});
+
 /* theme toggle */
 $("#themeBtn").addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";

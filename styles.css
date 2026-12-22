@@ -320,6 +320,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .footer{border-top:1px solid var(--line);padding:28px 0}
 .footer-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--faint)}
 .footer a:hover{color:var(--text)}
+.footer-note{display:block;margin-top:14px;font-size:11px}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(22px)}
