@@ -492,7 +492,11 @@ addEventListener("scroll", () => {
 
 /* tag the visit with its ?ref= code so Clarity can filter by source */
 const ref = new URLSearchParams(location.search).get("ref");
-if (ref && window.clarity) clarity("set", "ref", ref);
+if (ref && window.clarity) {
+  clarity("set", "ref", ref);
+  const source = { c: "CV", l: "LinkedIn", j: "Job application", s: "WhatsApp", w: "App W", g: "App G", b: "App B" }[ref[0]];
+  if (source) clarity("set", "source", source);
+}
 
 /* name the clicks that matter in Clarity */
 document.addEventListener("click", e => {
