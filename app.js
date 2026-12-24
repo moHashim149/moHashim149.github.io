@@ -52,8 +52,8 @@ const PROJECTS = [
   {
     short: "AZ", name: "andk-zood", kind: "Classifieds & auctions",
     grad: "linear-gradient(135deg,#34c77b,#1f8f57)",
-    desc: "Classifieds marketplace for posting, browsing and managing ads, with live auctions, in-app chat, favourites and wallet-based payments. Built for the Saudi market.",
-    role: "Ads, auctions, <b>Agora voice &amp; chat</b> and wallet payments.",
+    desc: "Classifieds marketplace for posting, browsing and managing ads, with live-streamed auctions, in-app chat, favourites and wallet-based payments. Built for the Saudi market.",
+    role: "Ads, auctions, <b>Agora live streaming, voice &amp; chat</b> and wallet payments.",
     tags: ["Agora RTC/RTM", "Pusher", "Moyasar", "Google Maps"],
     android: "https://play.google.com/store/apps/details?id=com.linkdevelopment.andkzood",
     ios: "https://apps.apple.com/us/app/andk-zood/id6780944602"
